@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/danielebuso/ha-smart-lights/actions/workflows/checks.yml"><img src="https://github.com/danielebuso/ha-smart-lights/actions/workflows/checks.yml/badge.svg?branch=main&amp;event=push" alt="Build and validation"></a>
   <a href="https://github.com/danielebuso/ha-smart-lights/releases"><img src="https://img.shields.io/github/v/release/danielebuso/ha-smart-lights?include_prereleases&amp;label=release" alt="Latest release, including pre-releases"></a>
-  <a href="CONTRIBUTING.md#checks-on-github"><img src="https://github.com/danielebuso/ha-smart-lights/releases/latest/download/coverage.svg" alt="Python test coverage of the latest stable release"></a>
+  <a href="CONTRIBUTING.md#checks-on-github"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.com%2Fdanielebuso%2Fha-smart-lights%2Freleases%2Flatest%2Fdownload%2Fcoverage.svg&amp;query=(%2F%2F*%5Blocal-name()%3D%22text%22%5D)%5Blast()%5D&amp;label=coverage&amp;color=238636" alt="Python test coverage of the latest stable release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-087eb4" alt="MIT license"></a>
 </p>
 <!-- ha-marketplace:exclude-end -->

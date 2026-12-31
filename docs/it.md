@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://github.com/danielebuso/ha-smart-lights/actions/workflows/checks.yml"><img src="https://github.com/danielebuso/ha-smart-lights/actions/workflows/checks.yml/badge.svg?branch=main&amp;event=push" alt="Build e controlli"></a>
   <a href="https://github.com/danielebuso/ha-smart-lights/releases"><img src="https://img.shields.io/github/v/release/danielebuso/ha-smart-lights?include_prereleases&amp;label=release" alt="Ultima versione, incluse le beta"></a>
-  <a href="../CONTRIBUTING.md#checks-on-github"><img src="https://github.com/danielebuso/ha-smart-lights/releases/latest/download/coverage.svg" alt="Copertura dei test Python dell’ultima versione stabile"></a>
+  <a href="../CONTRIBUTING.md#checks-on-github"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.com%2Fdanielebuso%2Fha-smart-lights%2Freleases%2Flatest%2Fdownload%2Fcoverage.svg&amp;query=(%2F%2F*%5Blocal-name()%3D%22text%22%5D)%5Blast()%5D&amp;label=coverage&amp;color=238636" alt="Copertura dei test Python dell’ultima versione stabile"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-087eb4" alt="Licenza MIT"></a>
 </p>
 
