@@ -1,0 +1,17 @@
+# Replace the event names with those reported by your device.
+name: Reading corner
+enabled: false
+lights:
+  - light.reading_lamp
+controls:
+  - name: Wireless remote
+    entity: event.reading_remote
+    event: single
+    action: toggle
+    hold:
+      up: hold_up
+      down: hold_down
+      stop: release
+power:
+  - entity: switch.reading_plug
+    keep_on: true

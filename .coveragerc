@@ -1,0 +1,12 @@
+[run]
+branch = True
+source = custom_components/smart_lights
+
+[paths]
+source =
+    custom_components/smart_lights
+    /tmp/*/custom_components/smart_lights
+
+[report]
+fail_under = 80
+show_missing = True

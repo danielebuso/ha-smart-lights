@@ -1,0 +1,106 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: Version increment (current continues or finalizes a pre-release)
+        type: choice
+        required: true
+        default: patch
+        options: [patch, minor, major, current]
+      channel:
+        description: Release channel
+        type: choice
+        required: true
+        default: stable
+        options: [stable, beta, rc]
+      dry_run:
+        description: Dry run (test both ZIPs without pushing or creating a draft)
+        type: boolean
+        default: true
+  push:
+    tags: ["[0-9]*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smart-lights-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build.yml
+    with:
+      increment: ${{ inputs.increment }}
+      channel: ${{ inputs.channel }}
+
+  preview:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize preview
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          echo "## Smart Lights $VERSION · Dry run" >> "$GITHUB_STEP_SUMMARY"
+          echo "All checks passed. Download the tested ZIPs from the run artifacts. No tag or draft was created." >> "$GITHUB_STEP_SUMMARY"
+
+  push:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+      - name: Tag the tested commit on main
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+((b|rc)[0-9]+)?$ ]] || exit 1
+          [[ "$VERSION" != 0.0.0 ]] || exit 1
+          if [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "::error::main changed during testing. Start a new release run."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$VERSION" "$GITHUB_SHA" -m "Smart Lights $VERSION"
+          git push --no-follow-tags origin "refs/tags/$VERSION"
+
+  draft:
+    needs: [build, push]
+    if: >-
+      !cancelled() && needs.build.result == 'success' &&
+      (needs.push.result == 'success' || (github.event_name == 'push' && github.ref_type == 'tag'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: smart-lights
+          path: dist
+      - name: Create a draft from the tested ZIPs
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          archive="dist/smart-lights-$VERSION.zip"
+          unzip -p dist/smart_lights.zip manifest.json | jq -e --arg version "$VERSION" '.version == $version'
+          unzip -p "$archive" custom_components/smart_lights/manifest.json | jq -e --arg version "$VERSION" '.version == $version'
+          flags=(--verify-tag --draft --notes "")
+          if [[ "$VERSION" =~ (b|rc)[0-9]+$ ]]; then
+            flags+=(--prerelease)
+          fi
+          url=$(gh release create "$VERSION" dist/smart_lights.zip "$archive" dist/coverage.svg "${flags[@]}" --title "Smart Lights $VERSION")
+          echo "## [Review Smart Lights $VERSION]($url)" >> "$GITHUB_STEP_SUMMARY"

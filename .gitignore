@@ -1,0 +1,27 @@
+node_modules/
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+dist/
+.coverage
+.coverage.*
+.pytest_cache/
+.idea/
+.vscode/
+.env
+.env.*
+*.zip
+*.knxproj
+*.knxkeys
+*.log
+
+# Keep Home Assistant data and exports out of the sources.
+/smart_lights/
+/config/
+.storage/
+secrets.yaml
+configuration.yaml
+home-assistant_v2.db*

@@ -1,0 +1,56 @@
+homeassistant:
+  name: Smart Lights Lab
+  country: IT
+  time_zone: Europe/Rome
+  unit_system: metric
+  currency: EUR
+  latitude: 0
+  longitude: 0
+  elevation: 0
+
+frontend:
+config:
+my:
+logger:
+  default: warning
+smart_test:
+input_boolean:
+  power:
+    initial: true
+input_number:
+  bulb:
+    min: 0
+    max: 255
+    step: 1
+    initial: 0
+template:
+  - switch:
+      - name: Lab Power
+        state: "{{ is_state('input_boolean.power','on') }}"
+        turn_on:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.power
+        turn_off:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.power
+  - light:
+      - name: Lab Bulb
+        state: "{{ states('input_number.bulb')|int(0) > 0 }}"
+        level: "{{ states('input_number.bulb')|int(0) }}"
+        turn_on:
+          - action: input_number.set_value
+            data:
+              entity_id: input_number.bulb
+              value: 255
+        turn_off:
+          - action: input_number.set_value
+            data:
+              entity_id: input_number.bulb
+              value: 0
+        set_level:
+          - action: input_number.set_value
+            data:
+              entity_id: input_number.bulb
+              value: "{{ brightness }}"

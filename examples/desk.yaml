@@ -1,0 +1,10 @@
+# Configure the long press in ETS to send one write per press.
+name: Desk lamp
+enabled: false
+lights:
+  - light.desk_bulb
+controls:
+  - name: Long press
+    address: "5/0/9"
+    action: toggle
+power: []

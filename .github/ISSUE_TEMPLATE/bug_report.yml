@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a problem with Smart Lights. English and Italian are welcome.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Replace device names, entity IDs and group addresses with examples.
+        Please omit tokens, network details, full logs, backups and ETS project files.
+  - type: input
+    id: versions
+    attributes:
+      label: Smart Lights and Home Assistant versions
+      placeholder: "Smart Lights 1.x, Home Assistant 2026.x, Marketplace or manual installation"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce this?
+      description: Which inputs, bulbs and optional power device are involved? Does it also happen in the preview?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example with fictional identifiers
+      render: yaml

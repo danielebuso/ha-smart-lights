@@ -1,0 +1,417 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Lights",
+        "description": "Apri Smart Lights dalla barra laterale per aggiungere il primo punto luce. I nuovi punti luce sono disattivati finché non li abiliti."
+      }
+    },
+    "abort": {
+      "already_configured": "Smart Lights è già configurato."
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": {
+        "name": "Alimentazione {fixture}"
+      }
+    }
+  },
+  "exceptions": {
+    "aliases": {
+      "message": "Usa valori espliciti, senza alias YAML"
+    },
+    "invalid_key": {
+      "message": "Chiave non valida o duplicata alla riga {line}"
+    },
+    "mapping": {
+      "message": "Attesa una mappa YAML"
+    },
+    "missing_key": {
+      "message": "Campo mancante · {key}"
+    },
+    "unknown_key": {
+      "message": "Campo sconosciuto · {key}"
+    },
+    "invalid_name": {
+      "message": "Nome non valido (1–48 caratteri)"
+    },
+    "invalid_event": {
+      "message": "Evento non valido"
+    },
+    "invalid_entity": {
+      "message": "Attesa entità {domains} · {value}"
+    },
+    "invalid_address": {
+      "message": "Indirizzo KNX non valido · {value}"
+    },
+    "address_range": {
+      "message": "Indirizzo KNX fuori intervallo · {value}"
+    },
+    "virtual_binding": {
+      "message": "{slug} · {value} è già una luce Smart Lights"
+    },
+    "duplicate_binding": {
+      "message": "{slug} · Associazione duplicata · {value}"
+    },
+    "binding_in_use": {
+      "message": "{slug} · {value} già usato da {owner}"
+    },
+    "size": {
+      "message": "File troppo grande (massimo 32 KiB)"
+    },
+    "enabled": {
+      "message": "enabled richiede true o false"
+    },
+    "lights": {
+      "message": "Scegli almeno una lampadina"
+    },
+    "controls": {
+      "message": "controls deve essere una lista"
+    },
+    "on_off": {
+      "message": "Segui 0 / 1 richiede KNX"
+    },
+    "action": {
+      "message": "Azione non valida"
+    },
+    "feedback_address": {
+      "message": "Il feedback richiede knx.brightness_state"
+    },
+    "feedback_mode": {
+      "message": "knx.brightness_feedback richiede final o always"
+    },
+    "power_list": {
+      "message": "power deve essere una lista"
+    },
+    "power_count": {
+      "message": "La versione attuale supporta una sola alimentazione attiva per punto luce"
+    },
+    "keep_on": {
+      "message": "keep_on richiede true o false"
+    },
+    "restore": {
+      "message": "restore richiede true o false"
+    },
+    "duration": {
+      "message": "Durata non valida (1–12 secondi)"
+    },
+    "offsets": {
+      "message": "offsets deve essere una mappa"
+    },
+    "offset": {
+      "message": "Scarto non valido · {key}"
+    },
+    "folder_link": {
+      "message": "La cartella smart_lights non può essere un link"
+    },
+    "not_file": {
+      "message": "File non regolare · {name}"
+    },
+    "file_size": {
+      "message": "File troppo grande · {name}"
+    },
+    "filename": {
+      "message": "Nome file non valido"
+    },
+    "conflict": {
+      "message": "File modificato altrove. Copia la bozza, poi ricarica"
+    },
+    "missing_file": {
+      "message": "File assente"
+    },
+    "updated": {
+      "message": "File aggiornato. Ricarica"
+    },
+    "invalid_yaml": {
+      "message": "YAML non valido"
+    },
+    "invalid_yaml_line": {
+      "message": "YAML non valido alla riga {line}"
+    },
+    "unavailable": {
+      "message": "Smart Lights non è disponibile"
+    },
+    "disabled": {
+      "message": "Punto luce disattivato"
+    },
+    "invalid_target": {
+      "message": "Smart Lights non può comandare {target}"
+    },
+    "file_error": {
+      "message": "Impossibile leggere o scrivere i file di configurazione. Controlla i log di Home Assistant"
+    },
+    "invalid_request": {
+      "message": "Richiesta incompleta. Ricarica il pannello e riprova"
+    },
+    "invalid_files": {
+      "message": "Correggi questi file uno alla volta per applicare le modifiche · {files}"
+    },
+    "recover_file": {
+      "message": "Un altro editor ha modificato il file. Puoi recuperare la copia precedente da {file}"
+    },
+    "bulbs_failed": {
+      "message": "Impossibile comandare queste luci · {targets}"
+    }
+  },
+  "panel": {
+    "importProject": "Carica il progetto ETS nel pannello KNX di Home Assistant.",
+    "projectUnavailable": "Progetto KNX non disponibile. Puoi usare gli indirizzi manuali.",
+    "notApplied": "Configurazione non applicata.",
+    "discardReload": "Scartare le modifiche locali e rileggere i file?",
+    "fixture": "Punto luce",
+    "newFixture": "Nuovo punto luce",
+    "pasteYaml": "Incolla YAML",
+    "fixtureName": "Nome del punto luce",
+    "fixtureExample": "Lampada da lettura",
+    "firstBulb": "Prima lampadina",
+    "chooseEntity": "Seleziona un’entità…",
+    "startsDisabled": "Il punto luce parte disattivato. Potrai aggiungere altri comandi e lampadine prima di attivarlo.",
+    "yamlImport": "YAML da importare",
+    "pasteHere": "Incolla qui la configurazione di un punto luce",
+    "reviewBeforeSaving": "Controlla la configurazione prima di salvarla.",
+    "advanced": "Opzioni avanzate",
+    "yamlFileName": "Nome del file YAML (facoltativo)",
+    "automatic": "Automatico",
+    "filenameHelp": "Lascia vuoto per usare il nome del punto luce. L’estensione .yaml viene aggiunta automaticamente.",
+    "cancel": "Annulla",
+    "configure": "Configura",
+    "nameLength": "Inserisci un nome da 1 a 48 caratteri.",
+    "firstRequired": "Scegli la prima lampadina.",
+    "discardChanges": "Scartare le modifiche non salvate?",
+    "enableConfirm": "Attivare i comandi reali? Disattiva prima eventuali automazioni che usano gli stessi pulsanti.",
+    "deleted": "Eliminato",
+    "saved": "Salvato",
+    "listenError": "Ascolto non disponibile. Verifica l’integrazione KNX.",
+    "unmappedTelegram": "Telegramma senza associazione ETS",
+    "useSwitch": "Usa per accensione",
+    "useState": "Usa per stato relè",
+    "useDim": "Usa per dimming",
+    "retry": "Riprova",
+    "waitingRelay": "In attesa di un comando o dello stato del relè.",
+    "pressToListen": "Premi un pulsante oppure tienilo premuto per il dimming.",
+    "listening": "In ascolto sul bus",
+    "listenHelp": "L’ascolto legge il bus reale. I comandi già configurati restano attivi.",
+    "feedbackHelp": "“Sempre” invia anche i livelli intermedi. La scelta vale per tutti i comandi del punto luce.",
+    "brightnessFeedback": "Feedback luminosità KNX",
+    "final": "Solo a fine regolazione",
+    "always": "Sempre",
+    "deleteFixture": "Elimina punto luce",
+    "unsaved": "Da salvare",
+    "save": "Salva",
+    "yamlEditor": "Editor YAML",
+    "configuration": "Configurazione",
+    "visual": "Visuale",
+    "copy": "Copia",
+    "yamlConfiguration": "Configurazione YAML",
+    "bulb": "Lampadina",
+    "enableFixture": "Attiva il punto luce",
+    "enabledHelp": "Al salvataggio i comandi controlleranno le lampadine.",
+    "disabledHelp": "I comandi restano disattivati.",
+    "name": "Nome",
+    "addLight": "Aggiungi luce",
+    "distribution": "Distribuzione luminosità",
+    "offsetHelp": "Gli scarti sono relativi tra le luci. A fine corsa tutte raggiungono il 100%.",
+    "travelTime": "Durata corsa",
+    "restore": "Ricorda l’ultimo livello",
+    "restoreHelp": "Se disattivato, la luce si riaccende al 100%.",
+    "brightness": "Luminosità",
+    "appOnly": "Da app",
+    "lastLevel": "Ultimo livello",
+    "fullLevel": "Accensione al 100%",
+    "feedback": "Feedback KNX",
+    "feedbackWithoutKnx": "Il punto luce invia lo stato anche senza un comando KNX associato.",
+    "editYaml": "Modifica in YAML",
+    "chooseLight": "Scegli una luce",
+    "select": "Seleziona…",
+    "otherLight": "Altra entità luce…",
+    "entityId": "ID entità",
+    "add": "Aggiungi",
+    "offsetSpread": "Scarto tra le luci",
+    "equalBrightness": "Stessa luminosità",
+    "enterEntity": "Inserisci ID entità…",
+    "power": "Alimentazione",
+    "directPower": "Diretta, senza relè",
+    "knxRelay": "Relè KNX",
+    "bulbPowered": "Lampadina sempre alimentata",
+    "suggestedRelay": "Relè suggerito dal progetto ETS",
+    "singlePress": "Pressione singola",
+    "doublePress": "Doppia pressione",
+    "longPress": "Pressione lunga",
+    "addControl": "Aggiungi comando",
+    "newSource": "Nuova sorgente",
+    "chooseSource": "Scegli una sorgente…",
+    "knxSource": "KNX · Progetto ETS o bus",
+    "zigbeeSource": "Pulsante Zigbee · Evento HA",
+    "eventSource": "Altro evento Home Assistant",
+    "appControl": "Solo controllo dall’app",
+    "controls": "Comandi",
+    "eventEntity": "Entità evento",
+    "buttonEvent": "Evento del pulsante",
+    "increase": "Aumenta",
+    "decrease": "Riduci",
+    "release": "Rilascio",
+    "controlName": "Nome del comando",
+    "action": "Azione",
+    "toggle": "Inverti stato",
+    "on": "Accendi",
+    "off": "Spegni",
+    "dimButton": "Dimming da questo pulsante",
+    "removeControl": "Rimuovi comando",
+    "done": "Fine",
+    "eventHelp": "Usa i nomi degli eventi esposti dal dispositivo in Home Assistant.",
+    "powerInUse": "Già usato come alimentazione",
+    "unlinked": "Nessun attuatore associato",
+    "sharedControl": "Comando condiviso",
+    "suggestedForFixture": "Suggerito per questo punto luce",
+    "dedicatedOutput": "Uscita dedicata",
+    "switchingDimming": "Accensione e dimming",
+    "switchLight": "Accensione",
+    "noMatches": "Nessun risultato. Puoi usare Ascolta o Manuale.",
+    "searchPlaceholder": "Cerca per nome o indirizzo",
+    "searchProject": "Cerca nel progetto ETS",
+    "control": "Comando",
+    "relayState": "Stato relè",
+    "lightState": "Stato luce",
+    "actuator": "Attuatore",
+    "knxInputs": "Ingressi KNX",
+    "hide": "Nascondi",
+    "addressesDpt": "Indirizzi e DPT",
+    "mappings": "Associazioni",
+    "directOutput": "Anche i pulsanti a parete azionano direttamente questa uscita.",
+    "change": "Cambia",
+    "keepOn": "Mantieni alimentate le luci",
+    "keepOnHelp": "OFF spegne le lampadine e lascia attivo il relè.",
+    "cutPowerHelp": "OFF interrompe anche l’alimentazione.",
+    "replaceFeedback": "Sostituirà il feedback del punto luce.",
+    "syncHelp": "Smart Lights scriverà su questi indirizzi. Controlla che servano solo per i ritorni di stato.",
+    "enableDim": "Abilita dimming",
+    "dimHelp": "Pressione lunga per regolare, rilascio per fermare.",
+    "syncKnx": "Sincronizza lo stato con KNX",
+    "optionalState": "Stato luce (opz.)",
+    "optionalBrightness": "Luminosità (opz.)",
+    "knxButton": "Pulsante KNX",
+    "relayControl": "Comando relè",
+    "switchingDpt": "Accensione · DPT 1",
+    "optionalRelayState": "Stato (opzionale)",
+    "noActuator": "Nessun attuatore associato in ETS.",
+    "unknownAddress": "Indirizzo assente dall’estratto ETS.",
+    "powerEntity": "Entità di alimentazione",
+    "project": "Progetto ETS",
+    "listen": "Ascolta",
+    "manual": "Manuale",
+    "method": "Metodo di configurazione",
+    "back": "Torna alla configurazione",
+    "removeKnx": "Rimuovi comando KNX",
+    "knxControl": "Comando KNX",
+    "addKnx": "Aggiungi comando KNX",
+    "powerType": "Tipo di alimentazione",
+    "haPower": "Presa o relè Home Assistant",
+    "directHelp": "Le lampadine sono sempre alimentate. I comandi agiscono solo sulla luce.",
+    "confirm": "Conferma",
+    "missingActuator": "Indirizzo senza attuatore.",
+    "feedbackRequired": "Indica lo stato o la luminosità da inviare.",
+    "press": "Pressione",
+    "holdHint": "Tieni premuto − o + per regolare la luminosità.",
+    "testControls": "Prova i comandi",
+    "previewLast": "L’anteprima usa l’ultima configurazione valida.",
+    "validPaused": "✓ YAML valido · Anteprima sospesa",
+    "validUpdated": "✓ YAML valido · Anteprima aggiornata",
+    "paused": "Anteprima sospesa",
+    "multiplePowerHelp": "Puoi salvare tutte le voci in YAML. La simulazione gestisce una sola alimentazione per punto luce.",
+    "staysOn": "Sempre attiva",
+    "followsLight": "Segue la luce",
+    "powerRelay": "Relè di alimentazione",
+    "preview": "Anteprima",
+    "simulation": "Simulazione",
+    "noPower": "Senza alimentazione",
+    "lightOn": "Accesa",
+    "lightOff": "Spenta",
+    "waitingFinal": "In attesa del valore finale",
+    "waitingCommand": "In attesa di un comando",
+    "history": "Attività precedenti",
+    "lastAction": "Ultima attività",
+    "restored": "Alimentazione ripristinata →",
+    "turnedOff": "Luce spenta",
+    "useLight": "Usa light.nome",
+    "duplicateLight": "Luce già presente",
+    "alreadyPower": "È già l’alimentazione",
+    "restoredOff": "alimentazione ripristinata, luce spenta",
+    "powerCut": "alimentazione interrotta",
+    "copied": "Copiato",
+    "selected": "Selezionato · copia",
+    "fromApp": "Comando da app",
+    "follow": "Segui 0 / 1",
+    "tooLarge": "Il testo supera la dimensione gestita dal pannello.",
+    "noAliases": "Usa valori espliciti senza alias.",
+    "configBlock": "configurazione",
+    "enabledBoolean": "enabled richiede true o false.",
+    "chooseBulbs": "Scegli almeno una lampadina in lights.",
+    "lightFormat": "Usa entità luminose nel formato light.nome.",
+    "repeatedBulb": "La stessa luce compare due volte.",
+    "feedbackAddress": "Il feedback richiede knx.brightness_state.",
+    "feedbackMode": "knx.brightness_feedback richiede final o always.",
+    "addressUsed": "Indirizzo KNX già usato",
+    "controlsList": "Inserisci i comandi in una lista controls.",
+    "badAction": "Azione non valida.",
+    "actionHelp": "Usa toggle, on oppure off.",
+    "eventFormat": "Indica una sorgente event.nome.",
+    "eventRequired": "Specifica il nome dell’evento.",
+    "address": "indirizzo",
+    "restoreBoolean": "restore richiede true o false.",
+    "offsetRange": "Usa scarti interi fra −100 e +100 punti.",
+    "durationRange": "Durata da 1 a 12 secondi interi.",
+    "powerList": "power deve essere una lista. Metti un trattino davanti a ogni alimentazione oppure usa power: [].",
+    "onePower": "La versione attuale supporta una sola alimentazione attiva.",
+    "chooseSupply": "Scegli KNX oppure un’entità HA per questa voce.",
+    "supplyFormat": "Usa switch.nome oppure light.nome.",
+    "selfPower": "Una lampadina non può essere anche la sua alimentazione.",
+    "duplicatePower": "Alimentazione duplicata",
+    "command": "comando",
+    "state": "stato",
+    "keepBoolean": "Specifica keep_on con true o false.",
+    "oneButton": "1 pulsante",
+    "filenameFormat": "Usa fino a 63 lettere minuscole, numeri o trattini bassi. Inizia con una lettera o un numero.",
+    "newPoint": "Aggiungi punto luce",
+    "reload": "Ricarica",
+    "configurePoint": "Configurazione del punto luce",
+    "interactive": "Anteprima interattiva",
+    "deleteConfirm": "Eliminare definitivamente {file} e rimuovere il punto luce?",
+    "removeLight": "Rimuovi {name}",
+    "lightCount": "{count} luci nel gruppo",
+    "offsetLabel": "Scarto per {name}",
+    "curveLabel": "Curve di luminosità",
+    "powerCount": "{count} voci · Solo YAML",
+    "usedBy": "Già usato da {name}",
+    "relayOutput": "Relè {output}",
+    "directRelay": "Il pulsante aziona già il relè {output}. Un comando software non elimina il collegamento fisico in ETS.",
+    "keepFeedback": "Resta attivo il feedback di {source}.",
+    "verifyOutput": "Verifica che l’uscita {output} alimenti «{name}» prima di confermare.",
+    "connectedRelay": "Relè {output} collegato ai pulsanti",
+    "buttonNumber": "Pulsante {number}",
+    "supplies": "{count} alimentazioni",
+    "toggleLight": "Accendi o spegni la luce",
+    "lightAt": "Luce accesa al {level}%",
+    "stopAt": "Arresto al {level}%",
+    "levelAt": "Luminosità impostata al {level}%",
+    "invalidBlock": "Blocco “{path}” non valido.",
+    "unknownField": "Campo non previsto in {path} · {key}",
+    "yamlError": "YAML non valido. Controlla chiavi, valori e rientri.",
+    "yamlLine": "YAML non valido alla riga {line}. Controlla chiavi, valori e rientri.",
+    "invalidAddress": "Indirizzo KNX non valido in {key}. Esempio 4/0/11.",
+    "controlIndex": "Comando {index}",
+    "eventAssigned": "{event} è già associato a {name}.",
+    "powerIndex": "Alimentazione {index}",
+    "buttons": "{count} pulsanti",
+    "fileExists": "Il file {file} esiste già. Scegli un altro nome o lascia vuoto.",
+    "plugExample": "switch.presa",
+    "fallbackId": "punto_luce",
+    "dimming": "Dimming",
+    "dimmingDpt": "Dimming · DPT 3.007",
+    "offline": "Offline",
+    "feedbackLabel": "Feedback",
+    "savedPending": "Salvato. Correggi gli altri file per applicare le modifiche.",
+    "multipleReceivers": "Questo pulsante ha già {count} destinatari in ETS. Verifica i collegamenti prima di usarlo.",
+    "moreResults": "Mostra altri risultati ({count} rimanenti)"
+  }
+}

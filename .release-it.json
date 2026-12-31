@@ -1,0 +1,23 @@
+{
+  "npm": false,
+  "github": false,
+  "gitlab": false,
+  "git": {
+    "requireBranch": "main",
+    "requireCleanWorkingDir": true,
+    "requireUpstream": true,
+    "commit": false,
+    "push": false,
+    "tagName": "${smartLightsVersion}",
+    "tagAnnotation": "Smart Lights ${smartLightsVersion}",
+    "tagMatch": "[0-9]*"
+  },
+  "plugins": {
+    "./dev/release.mjs": {}
+  },
+  "hooks": {
+    "before:init": "git fetch origin --tags",
+    "after:bump": "SMART_LIGHTS_VERSION=${smartLightsVersion} npm run check",
+    "before:git:release": "test \"$(git rev-parse HEAD)\" = \"$(git ls-remote --exit-code origin refs/heads/main | cut -f1)\""
+  }
+}

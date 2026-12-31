@@ -1,0 +1,28 @@
+# Fictional addresses. Check every mapping before enabling the fixture.
+name: Gallery pendant
+enabled: false
+lights:
+  - light.pendant_left
+  - light.pendant_right
+controls:
+  - name: Wall keypad
+    address: "4/0/11"
+    action: on_off
+    dim: "4/2/11"
+  - name: Wireless button
+    entity: event.gallery_button
+    event: single
+    action: toggle
+knx:
+  state: "4/1/11"
+  brightness_state: "4/4/11"
+  brightness_feedback: final
+brightness:
+  restore: true
+  travel_seconds: 4
+  offsets:
+    light.pendant_right: -20
+power:
+  - switch: "6/0/8"
+    state: "6/1/8"
+    keep_on: true

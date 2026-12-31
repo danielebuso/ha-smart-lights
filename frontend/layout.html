@@ -1,0 +1,1120 @@
+<ha-top-app-bar-fixed id="sl-ha">
+  <div slot="title">Smart Lights</div>
+  <div class="points" slot="actionItems" hidden></div>
+  <ha-icon-button slot="actionItems" data-a="new" hidden>
+    <ha-icon icon="mdi:plus"></ha-icon>
+  </ha-icon-button>
+  <ha-icon-button slot="actionItems" data-a="reload">
+    <ha-icon icon="mdi:refresh"></ha-icon>
+  </ha-icon-button>
+  <div class="notice" role="alert"></div>
+  <div class="columns">
+    <ha-card class="pane" role="region">
+      <div class="heading"></div>
+      <div class="settings"></div>
+      <div class="issue" role="alert" hidden></div>
+      <footer></footer>
+    </ha-card>
+    <aside></aside>
+  </div>
+</ha-top-app-bar-fixed>
+<style>
+  :host {
+    display: block;
+    height: calc(100dvh - var(--safe-area-inset-top, 0px) - var(--safe-area-inset-bottom, 0px));
+    container-type: inline-size;
+    background: var(--primary-background-color);
+  }
+  /* ha-panel-custom already applies the device safe area to this panel. */
+  #sl-ha {
+    height: 100%;
+    --safe-area-inset-top: 0px;
+    --safe-area-inset-right: 0px;
+    --safe-area-inset-bottom: 0px;
+    --safe-area-inset-left: 0px;
+    --ink: var(--primary-text-color);
+    --dim: var(--secondary-text-color);
+    --paper: var(--card-background-color);
+    --base: var(--primary-background-color);
+    --field: var(--input-fill-color, var(--secondary-background-color));
+    --lines: var(--divider-color);
+    --blue: var(--primary-color);
+    --fill: var(--primary-color);
+    --onfill: var(--text-primary-color);
+    --tint: color-mix(in srgb, var(--primary-color) 12%, var(--paper));
+    --live: var(--success-color);
+    --bad: var(--error-color);
+    --amber: var(--warning-color);
+    --gap: var(--ha-space-4);
+    --pad: var(--ha-space-4);
+  }
+  #sl-ha .columns {
+    color: var(--ink);
+    font-size: var(--ha-font-size-m);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--ha-line-height-normal, 1.4);
+  }
+  #sl-ha * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  #sl-ha :is(h2, h3, p) {
+    margin: 0;
+    color: inherit;
+    line-height: 1.35;
+    letter-spacing: normal;
+  }
+  #sl-ha h2,
+  #sl-ha h3,
+  #sl-ha strong {
+    font-weight: var(--ha-font-weight-medium);
+  }
+  #sl-ha h2 {
+    font-size: var(--ha-font-size-l);
+  }
+  #sl-ha h3 {
+    font-size: var(--ha-font-size-m);
+  }
+  #sl-ha :is(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    height: auto;
+  }
+  #sl-ha button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    border-radius: 24px;
+    padding: 7px 13px;
+    color: var(--blue);
+    font-weight: var(--ha-font-weight-medium);
+    line-height: 1.27;
+    white-space: normal;
+  }
+  #sl-ha button:enabled:hover {
+    background: var(--tint);
+  }
+  #sl-ha button:enabled:active {
+    filter: brightness(0.92);
+  }
+  #sl-ha button:disabled {
+    opacity: 0.52;
+  }
+  #sl-ha button.soft {
+    background: var(--tint);
+  }
+  #sl-ha button.soft:hover {
+    filter: brightness(0.95);
+  }
+  #sl-ha button.compact {
+    font-size: 13px;
+    padding: 5px 10px;
+    min-height: 34px;
+  }
+  #sl-ha svg {
+    display: block;
+    flex-shrink: 0;
+  }
+  #sl-ha .symbol {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  #sl-ha :is(.line, .heading, footer, .fold, .switchRow, .summary) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #sl-ha .spread,
+  #sl-ha .heading,
+  #sl-ha footer,
+  #sl-ha .switchRow {
+    justify-content: space-between;
+  }
+  #sl-ha .columns {
+    display: grid;
+    grid-template-columns: 1.14fr 1fr;
+    gap: var(--gap);
+    align-items: start;
+    padding: var(--gap);
+  }
+  #sl-ha .pane {
+    display: block;
+    overflow: clip;
+  }
+  #sl-ha ha-card:not(:defined) {
+    background: var(--ha-card-background, var(--paper));
+    border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--lines));
+    border-radius: var(--ha-card-border-radius, var(--ha-border-radius-lg));
+    box-shadow: var(--ha-card-box-shadow);
+  }
+  #sl-ha .heading {
+    flex-wrap: wrap;
+    padding: 13px var(--pad) 10px;
+  }
+  #sl-ha .block {
+    padding: var(--gap) var(--pad);
+    border-top: 1px solid var(--lines);
+  }
+  #sl-ha .settings > .block:first-child {
+    border-top: none;
+    padding-top: 4px;
+  }
+  #sl-ha .stack {
+    display: grid;
+    gap: 11px;
+  }
+  #sl-ha .dual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  #sl-ha .dual.wide {
+    grid-template-columns: 0.86fr 1.14fr;
+  }
+  #sl-ha .small,
+  #sl-ha small {
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: var(--dim);
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .bubble {
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    background: var(--tint);
+    height: 36px;
+    width: 36px;
+    border-radius: 50%;
+    flex: none;
+  }
+  #sl-ha .bubble.hot {
+    background: light-dark(#fff0cc, #543b20);
+    color: var(--amber);
+  }
+  #sl-ha .grow {
+    flex: 1;
+  }
+  #sl-ha .field {
+    display: block;
+    position: relative;
+    background: var(--field);
+    border-radius: 7px 7px 2px 2px;
+    border-bottom: 1px solid color-mix(in srgb, var(--dim) 70%, transparent);
+    padding: 7px 12px 6px;
+  }
+  #sl-ha .field > span {
+    display: block;
+    color: var(--dim);
+    font-size: 12px;
+    line-height: 1.32;
+  }
+  #sl-ha .field:focus-within {
+    box-shadow: inset 0 -2px var(--fill);
+    border-color: var(--fill);
+  }
+  #sl-ha .field:focus-within > span {
+    color: var(--blue);
+  }
+  #sl-ha .field:has([aria-invalid='true']) {
+    border-color: var(--bad);
+    box-shadow: inset 0 -1px var(--bad);
+  }
+  #sl-ha .field :is(input, select) {
+    display: block;
+    font-size: 15px;
+    width: 100%;
+    height: 25px;
+    line-height: 25px;
+    padding: 0;
+    background: transparent;
+  }
+  #sl-ha .field select {
+    appearance: none;
+    padding-right: 15px;
+    text-overflow: ellipsis;
+  }
+  #sl-ha .field option {
+    background: var(--paper);
+  }
+  #sl-ha .field:has(select):after {
+    content: '';
+    position: absolute;
+    right: 13px;
+    top: 51%;
+    border: 5px solid transparent;
+    border-top-color: var(--dim);
+    pointer-events: none;
+  }
+  #sl-ha .indicator {
+    color: var(--blue);
+  }
+  #sl-ha .indicator.listening {
+    color: var(--live);
+  }
+  #sl-ha .fold {
+    width: 100%;
+    padding: 13px var(--pad);
+    border-radius: 0;
+    border-top: 1px solid var(--lines);
+    text-align: left;
+    color: var(--ink);
+    justify-content: flex-start;
+    gap: 11px;
+  }
+  #sl-ha .fold .symbol {
+    color: var(--dim);
+  }
+  #sl-ha .fold[aria-expanded='true'] {
+    background: var(--field);
+  }
+  #sl-ha .fold small {
+    font-weight: 400;
+    margin-top: 3px;
+  }
+  #sl-ha .fold[aria-expanded='true'] > .symbol:last-child {
+    transform: rotate(180deg);
+  }
+  #sl-ha .extra {
+    padding: 12px var(--pad) 16px;
+  }
+  #sl-ha .switchRow {
+    gap: 14px;
+    min-height: 34px;
+  }
+  #sl-ha input[type='checkbox'] {
+    appearance: none;
+    display: block;
+    width: 40px;
+    height: 23px;
+    border: 1px solid var(--dim);
+    background: var(--field);
+    border-radius: 18px;
+    padding: 3px;
+    flex: none;
+  }
+  #sl-ha input[type='checkbox']:before {
+    content: '';
+    display: block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--dim);
+    transition: transform 0.15s;
+  }
+  #sl-ha input[type='checkbox']:checked {
+    background: var(--fill);
+    border-color: var(--fill);
+  }
+  #sl-ha input[type='checkbox']:checked:before {
+    background: var(--onfill);
+    transform: translateX(17px);
+  }
+  #sl-ha input[type='range'] {
+    appearance: none;
+    width: 100%;
+    height: 28px;
+    display: block;
+    background: linear-gradient(to right, var(--fill) var(--p), var(--lines) var(--p)) no-repeat center/100%
+      6px;
+    accent-color: var(--fill);
+  }
+  #sl-ha input[type='range']::-webkit-slider-thumb {
+    appearance: none;
+    border-radius: 50%;
+    width: 17px;
+    height: 17px;
+    background: var(--fill);
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+  #sl-ha input:disabled {
+    opacity: 0.55;
+  }
+  #sl-ha footer {
+    padding: 12px var(--pad);
+    gap: 6px;
+    border-top: 1px solid var(--lines);
+    flex-wrap: wrap;
+  }
+  #sl-ha footer .line {
+    gap: 4px;
+    margin-left: auto;
+  }
+  #sl-ha .msg {
+    color: var(--live);
+    display: flex;
+    align-items: center;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  #sl-ha .issue {
+    padding: 10px var(--pad);
+    background: color-mix(in srgb, var(--paper), var(--bad) 8%);
+    font-size: 13px;
+    color: var(--bad);
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .scene {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #sl-ha .scene [data-glow] {
+    transition: opacity 0.2s;
+  }
+  #sl-ha .preview {
+    padding: var(--pad);
+    display: grid;
+    gap: 13px;
+  }
+  #sl-ha .preview h2 {
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .power {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border: 1px solid var(--lines);
+    color: var(--dim);
+    padding: 0;
+  }
+  #sl-ha .power[aria-pressed='true'] {
+    color: var(--amber);
+    background: light-dark(#fff0cc, #50351c);
+    border-color: transparent;
+  }
+  #sl-ha .power .symbol {
+    width: 23px;
+    height: 23px;
+  }
+  #sl-ha .test {
+    width: 100%;
+    flex: 1;
+    min-height: 42px;
+    font-size: 13px;
+    padding: 8px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #sl-ha .test .symbol {
+    width: 18px;
+  }
+  #sl-ha .test:active {
+    background: var(--fill);
+    color: var(--onfill);
+  }
+  #sl-ha .reading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.4;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+  }
+  #sl-ha .out {
+    font-weight: var(--ha-font-weight-medium);
+    color: var(--blue);
+  }
+  #sl-ha .log {
+    font-size: 13px;
+    border-top: 1px solid var(--lines);
+    padding: 12px var(--pad);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .log .headlog {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dim);
+  }
+  #sl-ha .log .headlog .symbol {
+    width: 18px;
+  }
+  #sl-ha .log p {
+    margin-top: 5px;
+  }
+  #sl-ha .sim {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: var(--ha-font-weight-medium);
+    color: var(--dim);
+  }
+  #sl-ha .sim:before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--live);
+  }
+  #sl-ha .code {
+    display: grid;
+    gap: 10px;
+    padding: 4px var(--pad) 15px;
+  }
+  #sl-ha .code textarea {
+    appearance: none;
+    display: block;
+    resize: vertical;
+    border-radius: 8px;
+    background: var(--field);
+    border: 1px solid var(--lines);
+    padding: 12px;
+    width: 100%;
+    font:
+      13px/1.56 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
+    min-height: 220px;
+    tab-size: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+  }
+  #sl-ha .filename {
+    font:
+      12.5px/1.5 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .testnote {
+    color: var(--blue);
+    background: var(--tint);
+    border-radius: 9px;
+    padding: 10px;
+    font-size: 13px;
+  }
+  #sl-ha .chart {
+    display: block;
+    width: 100%;
+    color: var(--dim);
+  }
+  #sl-ha .hr {
+    border-top: 1px solid var(--lines);
+    padding-top: 12px;
+  }
+  #sl-ha .wrap {
+    flex-wrap: wrap;
+  }
+  #sl-ha .touch {
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  #sl-ha .slim {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  @container (max-width:830px) {
+    #sl-ha .columns {
+      --gap: 12px;
+      --pad: 14px;
+      grid-template-columns: 1.07fr 1fr;
+    }
+    #sl-ha .test .symbol {
+      display: none;
+    }
+    #sl-ha button.test {
+      font-size: 13px;
+    }
+    #sl-ha .heading h2 {
+      font-size: 17px;
+    }
+  }
+  @container (max-width:675px) {
+    #sl-ha .columns {
+      grid-template-columns: 1fr;
+    }
+    #sl-ha .heading {
+      padding-top: 9px;
+    }
+    #sl-ha .test .symbol {
+      display: block;
+    }
+    #sl-ha .scene {
+      max-height: 225px;
+      background: #23384d;
+    }
+    #sl-ha .field :is(input, select) {
+      font-size: 16px;
+    }
+  }
+  @container (max-width:500px) {
+    #sl-ha .columns {
+      padding: 8px;
+      --pad: 12px;
+    }
+    #sl-ha .fold {
+      padding-block: 11px;
+    }
+    #sl-ha .field select {
+      font-size: 15px;
+    }
+  }
+  @container (max-width:385px) {
+    #sl-ha .dual,
+    #sl-ha .dual.wide {
+      grid-template-columns: 1fr;
+    }
+    #sl-ha .test .symbol {
+      display: none;
+    }
+    #sl-ha .line {
+      gap: 7px;
+    }
+    #sl-ha .heading h2 {
+      font-size: 16px;
+    }
+    #sl-ha .field {
+      padding-inline: 9px;
+    }
+  }
+  @media (pointer: coarse) {
+    #sl-ha button,
+    #sl-ha button.compact,
+    #sl-ha .switchRow {
+      min-height: 44px;
+    }
+  }
+  #sl-ha [hidden] {
+    display: none !important;
+  }
+  #sl-ha .round {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    color: var(--dim);
+    padding: 0;
+  }
+  #sl-ha .round:hover {
+    color: var(--bad);
+    background: var(--field);
+  }
+  #sl-ha .lampRow {
+    gap: 9px;
+  }
+  #sl-ha .lamps {
+    gap: 8px;
+  }
+  #sl-ha .offset .grow,
+  #sl-ha .switchRow > span,
+  #sl-ha button {
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .offset .out {
+    flex-shrink: 0;
+  }
+  #sl-ha .offset input[type='range'] {
+    background:
+      linear-gradient(var(--dim), var(--dim)) center/2px 12px no-repeat,
+      linear-gradient(
+          to right,
+          var(--lines) min(var(--p), 50%),
+          var(--inkbar) min(var(--p), 50%),
+          var(--inkbar) max(var(--p), 50%),
+          var(--lines) max(var(--p), 50%)
+        )
+        center/100% 5px no-repeat;
+  }
+  #sl-ha .offset input[type='range']::-webkit-slider-thumb {
+    background: var(--inkbar);
+  }
+  #sl-ha .offset input[type='range']::-moz-range-thumb {
+    background: var(--inkbar);
+  }
+  #sl-ha .levels {
+    gap: 5px;
+  }
+  #sl-ha .addError {
+    color: var(--bad);
+  }
+  #sl-ha .chart {
+    max-height: 180px;
+  }
+  #sl-ha .testnote span {
+    font-size: 13px;
+  }
+  #sl-ha .field + button.compact {
+    flex-shrink: 0;
+  }
+  #sl-ha .heading {
+    flex-wrap: wrap;
+  }
+  #sl-ha .pane:has(.customLamp) .adder {
+    padding-block-end: 3px;
+  }
+  #sl-ha .controls {
+    gap: 6px;
+    padding-block: 9px;
+  }
+  #sl-ha .ctrl + .ctrl {
+    border-top: 1px solid var(--lines);
+  }
+  #sl-ha .ctrlHead {
+    padding: 10px 0;
+    width: 100%;
+    border-radius: 8px;
+    justify-content: flex-start;
+    gap: 11px;
+    text-align: left;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  #sl-ha .ctrlHead strong,
+  #sl-ha .unit strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .ctrlHead small {
+    margin-top: 3px;
+  }
+  #sl-ha .ctrlHead > .symbol {
+    color: var(--dim);
+  }
+  #sl-ha .bubble.wireless {
+    background: light-dark(#e2f5ee, #163e35);
+    color: var(--live);
+  }
+  #sl-ha button.danger {
+    color: var(--bad);
+  }
+  #sl-ha .commandTests {
+    gap: 12px;
+  }
+  #sl-ha .unit {
+    gap: 8px;
+  }
+  #sl-ha .unit + .unit {
+    border-top: 1px solid var(--lines);
+    padding-top: 12px;
+  }
+  #sl-ha .unit .bubble {
+    width: 26px;
+    height: 26px;
+  }
+  #sl-ha .unit .bubble .symbol {
+    width: 17px;
+    height: 17px;
+  }
+  #sl-ha .unit .line {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  #sl-ha .unit .line strong {
+    min-width: 100px;
+  }
+  #sl-ha .unit .step {
+    flex: none;
+    padding: 0;
+    width: 42px;
+    height: 42px;
+  }
+  #sl-ha .unit .test {
+    min-width: 107px;
+  }
+  #sl-ha .unit .step:active {
+    background: var(--fill);
+    color: var(--onfill);
+  }
+  #sl-ha .log p {
+    margin-block: 4px;
+  }
+  #sl-ha .testnote strong {
+    overflow-wrap: anywhere;
+  }
+  @media (pointer: coarse) {
+    #sl-ha .unit .step {
+      width: 44px;
+      height: 44px;
+    }
+  }
+  #sl-ha .supplyGroup {
+    padding-top: 16px;
+    gap: 4px;
+  }
+  #sl-ha .supplyGroup .ctrlHead {
+    padding-bottom: 8px;
+  }
+  #sl-ha .supplyGroup .offer {
+    font-size: 13px;
+    width: 100%;
+    margin-bottom: 5px;
+    text-align: left;
+    background: var(--tint);
+    border-radius: 11px;
+    padding: 11px;
+    gap: 10px;
+  }
+  #sl-ha .supplyGroup .offer small {
+    color: var(--blue);
+    font-weight: 400;
+    margin-top: 3px;
+  }
+  #sl-ha .projectMark,
+  #sl-ha .demoMark {
+    font-size: 11.5px;
+    font-weight: var(--ha-font-weight-medium);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 6px;
+    padding: 4px 7px;
+    background: var(--field);
+    color: var(--dim);
+    flex-shrink: 0;
+  }
+  #sl-ha .projectMark {
+    color: var(--blue);
+    background: var(--tint);
+  }
+  #sl-ha .projectMark .symbol {
+    width: 14px;
+    height: 14px;
+  }
+  #sl-ha .sourceForm {
+    gap: 15px;
+    padding-bottom: 18px;
+  }
+  #sl-ha .fileOptions {
+    padding-block: 0;
+  }
+  #sl-ha .fileOptions summary {
+    color: var(--blue);
+    padding-block: 13px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  #sl-ha .fileOptions .stack {
+    padding-bottom: 16px;
+  }
+  #sl-ha .methods {
+    display: flex;
+    gap: 3px;
+    background: var(--field);
+    padding: 4px;
+    border-radius: 24px;
+  }
+  #sl-ha .methods button {
+    font-size: 13px;
+    font-weight: 500;
+    flex: 1 1 auto;
+    padding: 6px;
+    min-height: 36px;
+    color: var(--dim);
+  }
+  #sl-ha .methods button[aria-pressed='true'] {
+    color: var(--blue);
+    background: var(--paper);
+    box-shadow: 0 1px 4px light-dark(#20456822, #050a1288);
+    font-weight: var(--ha-font-weight-medium);
+  }
+  #sl-ha .methods .symbol {
+    width: 17px;
+    height: 17px;
+  }
+  #sl-ha .activeGroup {
+    gap: 12px;
+    padding-block: 3px;
+  }
+  #sl-ha .activeGroup strong {
+    font-size: 16px;
+  }
+  #sl-ha .activeGroup small,
+  #sl-ha .pickRow small {
+    margin-top: 3px;
+  }
+  #sl-ha .activeGroup .bubble {
+    width: 40px;
+    height: 40px;
+  }
+  #sl-ha .activeGroup button {
+    flex-shrink: 0;
+  }
+  #sl-ha .mapping {
+    padding-block: 7px;
+    border-block: 1px solid var(--lines);
+  }
+  #sl-ha .mapping .more {
+    padding-right: 0;
+    font-size: 12.5px;
+    gap: 3px;
+  }
+  #sl-ha .more .symbol {
+    height: 17px;
+    width: 17px;
+  }
+  #sl-ha .more[aria-expanded='true'] .symbol {
+    transform: rotate(180deg);
+  }
+  #sl-ha .matchRow {
+    display: grid;
+    grid-template-columns: 31% 1fr;
+    gap: 9px;
+    align-items: baseline;
+    padding: 7px 0;
+    font-size: 13.5px;
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .matchRow > span {
+    color: var(--dim);
+    font-size: 13px;
+  }
+  #sl-ha .matchRow > div {
+    text-align: right;
+  }
+  #sl-ha .matchRow small {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+  #sl-ha .technical {
+    font-size: 13px;
+    border-top: 1px solid var(--lines);
+    margin-top: 6px;
+    padding: 10px 0 5px;
+  }
+  #sl-ha .technical div {
+    margin-top: 3px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .knxNote {
+    align-items: flex-start;
+    color: var(--blue);
+    background: var(--tint);
+    padding: 11px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  #sl-ha .knxNote.warn {
+    color: light-dark(#8a510c, #ffcc85);
+    background: light-dark(#fff3dc, #49321e);
+  }
+  #sl-ha .knxNote .symbol {
+    width: 18px;
+    height: 18px;
+  }
+  #sl-ha .searchField {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dim);
+    background: var(--field);
+    border-radius: 24px;
+    padding: 0 15px;
+  }
+  #sl-ha .searchField input {
+    line-height: 1.4;
+    color: var(--ink);
+    height: 44px;
+    font-size: 14px;
+    flex: 1;
+    appearance: none;
+  }
+  #sl-ha .searchField input::placeholder,
+  #sl-ha .sourceForm .field input::placeholder {
+    color: var(--dim);
+    opacity: 1;
+  }
+  #sl-ha .projectName {
+    gap: 7px;
+  }
+  #sl-ha .projectName .symbol {
+    color: var(--blue);
+  }
+  #sl-ha .projectName small {
+    margin-left: auto;
+  }
+  #sl-ha button.pickRow {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 13px 10px;
+    font-weight: 400;
+  }
+  #sl-ha button.pickRow[aria-pressed='true'] {
+    background: var(--tint);
+    color: var(--blue);
+  }
+  #sl-ha button.pickRow[aria-pressed='true'] .bubble {
+    background: var(--paper);
+  }
+  #sl-ha button.pickRow:disabled {
+    opacity: 1;
+    color: var(--dim);
+  }
+  #sl-ha button.pickRow:disabled .bubble {
+    color: var(--dim);
+    background: var(--field);
+  }
+  #sl-ha button.pickRow:disabled > .symbol {
+    visibility: hidden;
+  }
+  #sl-ha .pickRow > .symbol {
+    width: 17px;
+    height: 17px;
+  }
+  #sl-ha .nothing {
+    padding-block: 12px;
+  }
+  #sl-ha .draftError:empty,
+  #sl-ha .resolved:empty {
+    display: none;
+  }
+  #sl-ha .draftError {
+    color: var(--bad);
+  }
+  #sl-ha .resolved {
+    color: var(--dim);
+  }
+  #sl-ha .detectedGroup {
+    color: var(--live);
+    border-bottom: 1px solid var(--lines);
+    padding-bottom: 12px;
+  }
+  #sl-ha .listening {
+    gap: 16px;
+    padding: 4px 0 8px;
+  }
+  #sl-ha .sourceForm .switchRow > span > small {
+    margin-top: 3px;
+  }
+  #sl-ha .sourceForm .field + small {
+    margin-top: -6px;
+  }
+  @container (min-width:676px) and (max-width:820px) {
+    #sl-ha .methods button {
+      font-size: 12.5px;
+      gap: 5px;
+      padding-inline: 4px;
+    }
+    #sl-ha .activeGroup strong {
+      font-size: 15px;
+    }
+  }
+  @container (max-width:410px) {
+    #sl-ha .methods button {
+      font-size: 13px;
+      gap: 0;
+      padding: 5px 3px;
+    }
+    #sl-ha .methods .symbol,
+    #sl-ha .projectMark .symbol {
+      display: none;
+    }
+    #sl-ha .activeGroup .bubble {
+      width: 32px;
+      height: 32px;
+    }
+    #sl-ha .activeGroup strong {
+      font-size: 14px;
+    }
+    #sl-ha .activeGroup,
+    #sl-ha .controls .ctrlHead {
+      gap: 7px;
+    }
+    #sl-ha .matchRow {
+      font-size: 13px;
+      grid-template-columns: 29% 1fr;
+    }
+    #sl-ha .matchRow > span {
+      font-size: 12.5px;
+    }
+    #sl-ha button.pickRow {
+      padding-inline: 6px;
+      gap: 8px;
+    }
+    #sl-ha .projectName {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+  }
+  @media (pointer: coarse) {
+    #sl-ha .methods button {
+      min-height: 44px;
+    }
+    #sl-ha .sourceForm :is(input[type='text'], input[type='search'], select) {
+      font-size: 16px;
+    }
+  }
+</style>
+<style>
+  #sl-ha :is(.columns, .notice) {
+    max-width: 1220px;
+    margin-inline: auto;
+  }
+  #sl-ha :is(button, select, summary, input[type='checkbox'], input[type='range']) {
+    cursor: pointer;
+  }
+  #sl-ha .points[slot] {
+    max-width: min(30cqi, 18rem);
+  }
+  #sl-ha .points:not([slot]) {
+    max-width: 1220px;
+    margin-inline: auto;
+    padding: var(--gap) var(--gap) 0;
+  }
+  #sl-ha .points select {
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    padding: var(--ha-space-2);
+  }
+  #sl-ha .points select option {
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+  #sl-ha .notice {
+    padding: 10px 20px;
+    overflow-wrap: anywhere;
+    color: var(--bad);
+    background: var(--paper);
+  }
+  #sl-ha .notice:empty {
+    display: none;
+  }
+  #sl-ha .matches {
+    max-height: 430px;
+    overflow-y: auto;
+  }
+  #sl-ha .columns.single {
+    grid-template-columns: minmax(0, 600px);
+    justify-content: center;
+  }
+  #sl-ha .sourceForm .stack {
+    gap: 12px;
+  }
+  #sl-ha .confirm {
+    padding: 12px;
+    color: var(--bad);
+  }
+</style>

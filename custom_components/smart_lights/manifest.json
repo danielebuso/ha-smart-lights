@@ -1,0 +1,15 @@
+{
+  "domain": "smart_lights",
+  "name": "Smart Lights",
+  "after_dependencies": ["knx"],
+  "categories": ["lighting.lighting_systems"],
+  "codeowners": ["@danielebuso"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "light", "panel_custom", "switch", "websocket_api"],
+  "documentation": "https://github.com/danielebuso/ha-smart-lights",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/danielebuso/ha-smart-lights/issues",
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

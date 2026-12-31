@@ -1,0 +1,15 @@
+[
+  { "token": "010", "expected": 10 },
+  { "token": "09", "expected": 9 },
+  { "token": "4.0", "expected": 4 },
+  { "token": "0o10", "expected": 8 },
+  { "token": "0x0C", "expected": 12 },
+  { "token": "+6", "expected": 6 },
+  { "token": "1e1", "expected": 10 },
+  { "token": "'4'", "expected": null },
+  { "token": "4.5", "expected": null },
+  { "token": "4:00", "expected": null },
+  { "token": "true", "expected": null },
+  { "token": ".nan", "expected": null },
+  { "token": "13", "expected": null }
+]

@@ -1,0 +1,157 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Lights",
+        "description": "Apri Smart Lights dalla barra laterale per aggiungere il primo punto luce. I nuovi punti luce sono disattivati finché non li abiliti."
+      }
+    },
+    "abort": {
+      "already_configured": "Smart Lights è già configurato."
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": {
+        "name": "Alimentazione {fixture}"
+      }
+    }
+  },
+  "exceptions": {
+    "aliases": {
+      "message": "Usa valori espliciti, senza alias YAML"
+    },
+    "invalid_key": {
+      "message": "Chiave non valida o duplicata alla riga {line}"
+    },
+    "mapping": {
+      "message": "Attesa una mappa YAML"
+    },
+    "missing_key": {
+      "message": "Campo mancante · {key}"
+    },
+    "unknown_key": {
+      "message": "Campo sconosciuto · {key}"
+    },
+    "invalid_name": {
+      "message": "Nome non valido (1–48 caratteri)"
+    },
+    "invalid_event": {
+      "message": "Evento non valido"
+    },
+    "invalid_entity": {
+      "message": "Attesa entità {domains} · {value}"
+    },
+    "invalid_address": {
+      "message": "Indirizzo KNX non valido · {value}"
+    },
+    "address_range": {
+      "message": "Indirizzo KNX fuori intervallo · {value}"
+    },
+    "virtual_binding": {
+      "message": "{slug} · {value} è già una luce Smart Lights"
+    },
+    "duplicate_binding": {
+      "message": "{slug} · Associazione duplicata · {value}"
+    },
+    "binding_in_use": {
+      "message": "{slug} · {value} già usato da {owner}"
+    },
+    "size": {
+      "message": "File troppo grande (massimo 32 KiB)"
+    },
+    "enabled": {
+      "message": "enabled richiede true o false"
+    },
+    "lights": {
+      "message": "Scegli almeno una lampadina"
+    },
+    "controls": {
+      "message": "controls deve essere una lista"
+    },
+    "on_off": {
+      "message": "Segui 0 / 1 richiede KNX"
+    },
+    "action": {
+      "message": "Azione non valida"
+    },
+    "feedback_address": {
+      "message": "Il feedback richiede knx.brightness_state"
+    },
+    "feedback_mode": {
+      "message": "knx.brightness_feedback richiede final o always"
+    },
+    "power_list": {
+      "message": "power deve essere una lista"
+    },
+    "power_count": {
+      "message": "La versione attuale supporta una sola alimentazione attiva per punto luce"
+    },
+    "keep_on": {
+      "message": "keep_on richiede true o false"
+    },
+    "restore": {
+      "message": "restore richiede true o false"
+    },
+    "duration": {
+      "message": "Durata non valida (1–12 secondi)"
+    },
+    "offsets": {
+      "message": "offsets deve essere una mappa"
+    },
+    "offset": {
+      "message": "Scarto non valido · {key}"
+    },
+    "folder_link": {
+      "message": "La cartella smart_lights non può essere un link"
+    },
+    "not_file": {
+      "message": "File non regolare · {name}"
+    },
+    "file_size": {
+      "message": "File troppo grande · {name}"
+    },
+    "filename": {
+      "message": "Nome file non valido"
+    },
+    "conflict": {
+      "message": "File modificato altrove. Copia la bozza, poi ricarica"
+    },
+    "missing_file": {
+      "message": "File assente"
+    },
+    "updated": {
+      "message": "File aggiornato. Ricarica"
+    },
+    "invalid_yaml": {
+      "message": "YAML non valido"
+    },
+    "invalid_yaml_line": {
+      "message": "YAML non valido alla riga {line}"
+    },
+    "unavailable": {
+      "message": "Smart Lights non è disponibile"
+    },
+    "disabled": {
+      "message": "Punto luce disattivato"
+    },
+    "invalid_target": {
+      "message": "Smart Lights non può comandare {target}"
+    },
+    "file_error": {
+      "message": "Impossibile leggere o scrivere i file di configurazione. Controlla i log di Home Assistant"
+    },
+    "invalid_request": {
+      "message": "Richiesta incompleta. Ricarica il pannello e riprova"
+    },
+    "invalid_files": {
+      "message": "Correggi questi file uno alla volta per applicare le modifiche · {files}"
+    },
+    "recover_file": {
+      "message": "Un altro editor ha modificato il file. Puoi recuperare la copia precedente da {file}"
+    },
+    "bulbs_failed": {
+      "message": "Impossibile comandare queste luci · {targets}"
+    }
+  }
+}

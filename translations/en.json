@@ -1,0 +1,417 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Lights",
+        "description": "Open Smart Lights in the sidebar to add your first fixture. New fixtures are disabled until you enable them."
+      }
+    },
+    "abort": {
+      "already_configured": "Smart Lights is already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": {
+        "name": "Power supply {fixture}"
+      }
+    }
+  },
+  "exceptions": {
+    "aliases": {
+      "message": "Use explicit values instead of YAML aliases"
+    },
+    "invalid_key": {
+      "message": "Invalid or duplicate key on line {line}"
+    },
+    "mapping": {
+      "message": "Expected a YAML mapping"
+    },
+    "missing_key": {
+      "message": "Missing field · {key}"
+    },
+    "unknown_key": {
+      "message": "Unknown field · {key}"
+    },
+    "invalid_name": {
+      "message": "Enter a name between 1 and 48 characters"
+    },
+    "invalid_event": {
+      "message": "Invalid event"
+    },
+    "invalid_entity": {
+      "message": "Expected an entity in {domains} · {value}"
+    },
+    "invalid_address": {
+      "message": "Invalid KNX address · {value}"
+    },
+    "address_range": {
+      "message": "KNX address out of range · {value}"
+    },
+    "virtual_binding": {
+      "message": "{slug} · {value} is already a Smart Lights entity"
+    },
+    "duplicate_binding": {
+      "message": "{slug} · Duplicate assignment · {value}"
+    },
+    "binding_in_use": {
+      "message": "{slug} · {value} is already used by {owner}"
+    },
+    "size": {
+      "message": "The file exceeds the 32 KiB limit"
+    },
+    "enabled": {
+      "message": "enabled must be true or false"
+    },
+    "lights": {
+      "message": "Choose at least one bulb"
+    },
+    "controls": {
+      "message": "controls must be a list"
+    },
+    "on_off": {
+      "message": "Following 0 / 1 requires KNX"
+    },
+    "action": {
+      "message": "Invalid action"
+    },
+    "feedback_address": {
+      "message": "Feedback requires knx.brightness_state"
+    },
+    "feedback_mode": {
+      "message": "knx.brightness_feedback must be final or always"
+    },
+    "power_list": {
+      "message": "power must be a list"
+    },
+    "power_count": {
+      "message": "Only one power supply can be active per fixture"
+    },
+    "keep_on": {
+      "message": "keep_on must be true or false"
+    },
+    "restore": {
+      "message": "restore must be true or false"
+    },
+    "duration": {
+      "message": "Dimming time must be between 1 and 12 seconds"
+    },
+    "offsets": {
+      "message": "offsets must be a mapping"
+    },
+    "offset": {
+      "message": "Invalid brightness offset · {key}"
+    },
+    "folder_link": {
+      "message": "The smart_lights folder cannot be a symbolic link"
+    },
+    "not_file": {
+      "message": "Expected a regular file · {name}"
+    },
+    "file_size": {
+      "message": "File too large · {name}"
+    },
+    "filename": {
+      "message": "Invalid filename"
+    },
+    "conflict": {
+      "message": "This file changed elsewhere. Copy your draft, then reload"
+    },
+    "missing_file": {
+      "message": "File not found"
+    },
+    "updated": {
+      "message": "File updated. Reload and try again"
+    },
+    "invalid_yaml": {
+      "message": "Invalid YAML"
+    },
+    "invalid_yaml_line": {
+      "message": "Invalid YAML on line {line}"
+    },
+    "unavailable": {
+      "message": "Smart Lights is unavailable"
+    },
+    "disabled": {
+      "message": "This fixture is disabled"
+    },
+    "invalid_target": {
+      "message": "Smart Lights cannot control {target}"
+    },
+    "file_error": {
+      "message": "Could not read or write the configuration files. Check the Home Assistant logs"
+    },
+    "invalid_request": {
+      "message": "Incomplete request. Reload the panel and try again"
+    },
+    "invalid_files": {
+      "message": "Fix these files one at a time before applying changes · {files}"
+    },
+    "recover_file": {
+      "message": "Another editor changed this file. Recover the previous copy from {file}"
+    },
+    "bulbs_failed": {
+      "message": "Could not control these lights · {targets}"
+    }
+  },
+  "panel": {
+    "importProject": "Load your ETS project in the Home Assistant KNX panel.",
+    "projectUnavailable": "KNX project unavailable. You can enter addresses manually.",
+    "notApplied": "Configuration not applied.",
+    "discardReload": "Discard your changes and reload the files?",
+    "fixture": "Light fixture",
+    "newFixture": "New light fixture",
+    "pasteYaml": "Paste YAML",
+    "fixtureName": "Fixture name",
+    "fixtureExample": "Reading lamp",
+    "firstBulb": "First bulb",
+    "chooseEntity": "Select an entity…",
+    "startsDisabled": "This fixture starts disabled. Add the bulbs and controls before you enable it.",
+    "yamlImport": "YAML to import",
+    "pasteHere": "Paste a fixture configuration here",
+    "reviewBeforeSaving": "Check the configuration before saving.",
+    "advanced": "Advanced options",
+    "yamlFileName": "YAML filename (optional)",
+    "automatic": "Automatic",
+    "filenameHelp": "Leave blank to use the fixture name. The .yaml extension is added automatically.",
+    "cancel": "Cancel",
+    "configure": "Configure",
+    "nameLength": "Enter a name between 1 and 48 characters.",
+    "firstRequired": "Choose the first bulb.",
+    "discardChanges": "Discard unsaved changes?",
+    "enableConfirm": "Enable live controls? Disable any automations that use the same buttons first.",
+    "deleted": "Deleted",
+    "saved": "Saved",
+    "listenError": "Unable to listen. Check the KNX integration.",
+    "unmappedTelegram": "Telegram without an ETS match",
+    "useSwitch": "Use for switching",
+    "useState": "Use for relay state",
+    "useDim": "Use for dimming",
+    "retry": "Try again",
+    "waitingRelay": "Waiting for a command or relay state.",
+    "pressToListen": "Press a button or hold it down to dim.",
+    "listening": "Listening on the KNX bus",
+    "listenHelp": "Listening reads live bus traffic. Existing controls stay active.",
+    "feedbackHelp": "“Always” also sends intermediate values. This applies to every control for this fixture.",
+    "brightnessFeedback": "KNX brightness feedback",
+    "final": "Only when dimming ends",
+    "always": "Always",
+    "deleteFixture": "Delete fixture",
+    "unsaved": "Unsaved changes",
+    "save": "Save",
+    "yamlEditor": "YAML editor",
+    "configuration": "Configuration",
+    "visual": "Visual",
+    "copy": "Copy",
+    "yamlConfiguration": "YAML configuration",
+    "bulb": "Bulb",
+    "enableFixture": "Enable this fixture",
+    "enabledHelp": "Saving will activate these controls.",
+    "disabledHelp": "Controls will stay disabled.",
+    "name": "Name",
+    "addLight": "Add light",
+    "distribution": "Brightness distribution",
+    "offsetHelp": "Offsets are relative to the other bulbs. All bulbs reach 100% at full brightness.",
+    "travelTime": "Dimming time",
+    "restore": "Remember last brightness",
+    "restoreHelp": "When disabled, the light turns on at 100%.",
+    "brightness": "Brightness",
+    "appOnly": "From the app",
+    "lastLevel": "Last brightness",
+    "fullLevel": "Turn on at 100%",
+    "feedback": "KNX feedback",
+    "feedbackWithoutKnx": "This fixture reports its state even without a KNX control.",
+    "editYaml": "Edit YAML",
+    "chooseLight": "Choose a light",
+    "select": "Select…",
+    "otherLight": "Other light entity…",
+    "entityId": "Entity ID",
+    "add": "Add",
+    "offsetSpread": "Brightness difference",
+    "equalBrightness": "Same brightness",
+    "enterEntity": "Enter entity ID…",
+    "power": "Power supply",
+    "directPower": "Direct, no relay",
+    "knxRelay": "KNX relay",
+    "bulbPowered": "The bulb stays powered",
+    "suggestedRelay": "Relay suggested by the ETS project",
+    "singlePress": "Single press",
+    "doublePress": "Double press",
+    "longPress": "Long press",
+    "addControl": "Add control",
+    "newSource": "New input",
+    "chooseSource": "Choose an input…",
+    "knxSource": "KNX · ETS project or bus",
+    "zigbeeSource": "Zigbee button · HA event",
+    "eventSource": "Other Home Assistant event",
+    "appControl": "Control from the app only",
+    "controls": "Controls",
+    "eventEntity": "Event entity",
+    "buttonEvent": "Button event",
+    "increase": "Brighten",
+    "decrease": "Dim",
+    "release": "Release",
+    "controlName": "Control name",
+    "action": "Action",
+    "toggle": "Toggle",
+    "on": "Turn on",
+    "off": "Turn off",
+    "dimButton": "Dim with this button",
+    "removeControl": "Remove control",
+    "done": "Done",
+    "eventHelp": "Use the event names your device reports in Home Assistant.",
+    "powerInUse": "Already used as a power supply",
+    "unlinked": "No actuator assigned",
+    "sharedControl": "Shared control",
+    "suggestedForFixture": "Suggested for this fixture",
+    "dedicatedOutput": "Dedicated output",
+    "switchingDimming": "Switching and dimming",
+    "switchLight": "Switching",
+    "noMatches": "No results. Try Listen or Manual.",
+    "searchPlaceholder": "Search by name or address",
+    "searchProject": "Search the ETS project",
+    "control": "Control",
+    "relayState": "Relay state",
+    "lightState": "Light state",
+    "actuator": "Actuator",
+    "knxInputs": "KNX inputs",
+    "hide": "Hide",
+    "addressesDpt": "Addresses and DPTs",
+    "mappings": "Mappings",
+    "directOutput": "The wall buttons also switch this output directly.",
+    "change": "Change",
+    "keepOn": "Keep the bulbs powered",
+    "keepOnHelp": "Turning off the bulbs leaves the relay on.",
+    "cutPowerHelp": "Turning off the bulbs also cuts their power.",
+    "replaceFeedback": "This will replace the current feedback settings for this fixture.",
+    "syncHelp": "Smart Lights will write to the following addresses. Check that they are used for feedback only.",
+    "enableDim": "Enable dimming",
+    "dimHelp": "Hold to dim and release to stop.",
+    "syncKnx": "Send state updates to KNX",
+    "optionalState": "Light state (optional)",
+    "optionalBrightness": "Brightness (optional)",
+    "knxButton": "KNX button",
+    "relayControl": "Relay command",
+    "switchingDpt": "Switching · DPT 1",
+    "optionalRelayState": "State (optional)",
+    "noActuator": "No actuator assigned in ETS.",
+    "unknownAddress": "Address missing from the ETS project.",
+    "powerEntity": "Power supply entity",
+    "project": "ETS project",
+    "listen": "Listen",
+    "manual": "Manual",
+    "method": "Setup method",
+    "back": "Back to configuration",
+    "removeKnx": "Remove KNX control",
+    "knxControl": "KNX control",
+    "addKnx": "Add KNX control",
+    "powerType": "Power supply type",
+    "haPower": "Home Assistant plug or relay",
+    "directHelp": "The bulbs stay powered. Controls only change the light.",
+    "confirm": "Confirm",
+    "missingActuator": "This address has no actuator.",
+    "feedbackRequired": "Enter a state or brightness address for feedback.",
+    "press": "Press",
+    "holdHint": "Hold − or + to adjust brightness.",
+    "testControls": "Test controls",
+    "previewLast": "The preview uses the last valid configuration.",
+    "validPaused": "✓ Valid YAML · Preview paused",
+    "validUpdated": "✓ Valid YAML · Preview updated",
+    "paused": "Preview paused",
+    "multiplePowerHelp": "You can save all entries in YAML. The preview supports one power supply per fixture.",
+    "staysOn": "Always on",
+    "followsLight": "Follows the light",
+    "powerRelay": "Power relay",
+    "preview": "Preview",
+    "simulation": "Simulation",
+    "noPower": "No power",
+    "lightOn": "On",
+    "lightOff": "Off",
+    "waitingFinal": "Waiting for the final value",
+    "waitingCommand": "Waiting for a command",
+    "history": "Previous activity",
+    "lastAction": "Latest activity",
+    "restored": "Power restored →",
+    "turnedOff": "Light turned off",
+    "useLight": "Use light.name",
+    "duplicateLight": "This light has already been added",
+    "alreadyPower": "This entity is already the power supply",
+    "restoredOff": "Power restored, light off",
+    "powerCut": "Power disconnected",
+    "copied": "Copied",
+    "selected": "Selected · Copy",
+    "fromApp": "App control",
+    "follow": "Follow 0 / 1",
+    "tooLarge": "The file is too large for the editor.",
+    "noAliases": "Enter values directly, without YAML aliases.",
+    "configBlock": "configuration",
+    "enabledBoolean": "enabled must be true or false.",
+    "chooseBulbs": "Choose at least one bulb in lights.",
+    "lightFormat": "Use light entities in the format light.name.",
+    "repeatedBulb": "The same bulb appears twice.",
+    "feedbackAddress": "Feedback requires knx.brightness_state.",
+    "feedbackMode": "knx.brightness_feedback must be final or always.",
+    "addressUsed": "KNX address already in use",
+    "controlsList": "Put your controls in a list under controls.",
+    "badAction": "Invalid action.",
+    "actionHelp": "Use toggle, on or off.",
+    "eventFormat": "Enter a source in the format event.name.",
+    "eventRequired": "Enter the event name.",
+    "address": "address",
+    "restoreBoolean": "restore must be true or false.",
+    "offsetRange": "Use whole numbers between −100 and +100 for offsets.",
+    "durationRange": "Enter a whole number between 1 and 12 seconds.",
+    "powerList": "power must be a list. Start each entry with a dash or use power: [].",
+    "onePower": "Only one power supply can be active per fixture.",
+    "chooseSupply": "Choose either KNX or a Home Assistant entity for this entry.",
+    "supplyFormat": "Use switch.name or light.name.",
+    "selfPower": "A bulb cannot supply its own power.",
+    "duplicatePower": "Duplicate power supply",
+    "command": "command",
+    "state": "state",
+    "keepBoolean": "Set keep_on to true or false.",
+    "oneButton": "1 button",
+    "filenameFormat": "Use up to 63 lowercase letters, digits or underscores. Start with a letter or digit.",
+    "newPoint": "Add fixture",
+    "reload": "Reload",
+    "configurePoint": "Fixture settings",
+    "interactive": "Interactive preview",
+    "deleteConfirm": "Permanently delete {file} and remove this fixture?",
+    "removeLight": "Remove {name}",
+    "lightCount": "{count} lights in this fixture",
+    "offsetLabel": "Brightness offset for {name}",
+    "curveLabel": "Brightness curves",
+    "powerCount": "{count} entries · YAML only",
+    "usedBy": "Already used by {name}",
+    "relayOutput": "Relay {output}",
+    "directRelay": "This button already switches relay {output}. Adding a software control leaves the direct ETS link in place.",
+    "keepFeedback": "Feedback from {source} will stay active.",
+    "verifyOutput": "Check that output {output} powers “{name}” before confirming.",
+    "connectedRelay": "Relay {output} is linked to wall buttons",
+    "buttonNumber": "Button {number}",
+    "supplies": "{count} power supplies",
+    "toggleLight": "Turn the light on or off",
+    "lightAt": "Light on at {level}%",
+    "stopAt": "Stopped at {level}%",
+    "levelAt": "Brightness set to {level}%",
+    "invalidBlock": "Invalid “{path}” section.",
+    "unknownField": "Unexpected field in {path} · {key}",
+    "yamlError": "Invalid YAML. Check the keys, values and indentation.",
+    "yamlLine": "Invalid YAML on line {line}. Check the keys, values and indentation.",
+    "invalidAddress": "Invalid KNX address in {key}. Example 4/0/11.",
+    "controlIndex": "Control {index}",
+    "eventAssigned": "{event} is already assigned to {name}.",
+    "powerIndex": "Power supply {index}",
+    "buttons": "{count} buttons",
+    "fileExists": "The file {file} already exists. Choose another name or leave the field blank.",
+    "plugExample": "switch.plug",
+    "fallbackId": "light_fixture",
+    "dimming": "Dimming",
+    "dimmingDpt": "Dimming · DPT 3.007",
+    "offline": "Offline",
+    "feedbackLabel": "Feedback",
+    "savedPending": "Saved. Fix the remaining files to apply your changes.",
+    "multipleReceivers": "This button already has {count} receivers in ETS. Check the connections before using it.",
+    "moreResults": "Show more results ({count} left)"
+  }
+}

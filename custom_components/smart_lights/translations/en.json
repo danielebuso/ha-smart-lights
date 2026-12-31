@@ -1,0 +1,157 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Lights",
+        "description": "Open Smart Lights in the sidebar to add your first fixture. New fixtures are disabled until you enable them."
+      }
+    },
+    "abort": {
+      "already_configured": "Smart Lights is already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": {
+        "name": "Power supply {fixture}"
+      }
+    }
+  },
+  "exceptions": {
+    "aliases": {
+      "message": "Use explicit values instead of YAML aliases"
+    },
+    "invalid_key": {
+      "message": "Invalid or duplicate key on line {line}"
+    },
+    "mapping": {
+      "message": "Expected a YAML mapping"
+    },
+    "missing_key": {
+      "message": "Missing field · {key}"
+    },
+    "unknown_key": {
+      "message": "Unknown field · {key}"
+    },
+    "invalid_name": {
+      "message": "Enter a name between 1 and 48 characters"
+    },
+    "invalid_event": {
+      "message": "Invalid event"
+    },
+    "invalid_entity": {
+      "message": "Expected an entity in {domains} · {value}"
+    },
+    "invalid_address": {
+      "message": "Invalid KNX address · {value}"
+    },
+    "address_range": {
+      "message": "KNX address out of range · {value}"
+    },
+    "virtual_binding": {
+      "message": "{slug} · {value} is already a Smart Lights entity"
+    },
+    "duplicate_binding": {
+      "message": "{slug} · Duplicate assignment · {value}"
+    },
+    "binding_in_use": {
+      "message": "{slug} · {value} is already used by {owner}"
+    },
+    "size": {
+      "message": "The file exceeds the 32 KiB limit"
+    },
+    "enabled": {
+      "message": "enabled must be true or false"
+    },
+    "lights": {
+      "message": "Choose at least one bulb"
+    },
+    "controls": {
+      "message": "controls must be a list"
+    },
+    "on_off": {
+      "message": "Following 0 / 1 requires KNX"
+    },
+    "action": {
+      "message": "Invalid action"
+    },
+    "feedback_address": {
+      "message": "Feedback requires knx.brightness_state"
+    },
+    "feedback_mode": {
+      "message": "knx.brightness_feedback must be final or always"
+    },
+    "power_list": {
+      "message": "power must be a list"
+    },
+    "power_count": {
+      "message": "Only one power supply can be active per fixture"
+    },
+    "keep_on": {
+      "message": "keep_on must be true or false"
+    },
+    "restore": {
+      "message": "restore must be true or false"
+    },
+    "duration": {
+      "message": "Dimming time must be between 1 and 12 seconds"
+    },
+    "offsets": {
+      "message": "offsets must be a mapping"
+    },
+    "offset": {
+      "message": "Invalid brightness offset · {key}"
+    },
+    "folder_link": {
+      "message": "The smart_lights folder cannot be a symbolic link"
+    },
+    "not_file": {
+      "message": "Expected a regular file · {name}"
+    },
+    "file_size": {
+      "message": "File too large · {name}"
+    },
+    "filename": {
+      "message": "Invalid filename"
+    },
+    "conflict": {
+      "message": "This file changed elsewhere. Copy your draft, then reload"
+    },
+    "missing_file": {
+      "message": "File not found"
+    },
+    "updated": {
+      "message": "File updated. Reload and try again"
+    },
+    "invalid_yaml": {
+      "message": "Invalid YAML"
+    },
+    "invalid_yaml_line": {
+      "message": "Invalid YAML on line {line}"
+    },
+    "unavailable": {
+      "message": "Smart Lights is unavailable"
+    },
+    "disabled": {
+      "message": "This fixture is disabled"
+    },
+    "invalid_target": {
+      "message": "Smart Lights cannot control {target}"
+    },
+    "file_error": {
+      "message": "Could not read or write the configuration files. Check the Home Assistant logs"
+    },
+    "invalid_request": {
+      "message": "Incomplete request. Reload the panel and try again"
+    },
+    "invalid_files": {
+      "message": "Fix these files one at a time before applying changes · {files}"
+    },
+    "recover_file": {
+      "message": "Another editor changed this file. Recover the previous copy from {file}"
+    },
+    "bulbs_failed": {
+      "message": "Could not control these lights · {targets}"
+    }
+  }
+}
