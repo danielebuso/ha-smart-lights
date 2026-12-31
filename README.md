@@ -3,74 +3,83 @@
   <img src="custom_components/smart_lights/brand/icon.png" width="72" height="72" alt=""><br>
   Smart Lights
 </h1>
+<!-- ha-marketplace:exclude-end -->
 
+<p align="center">Turn your smart bulbs off at the wall and back on from the app.</p>
+
+<!-- ha-marketplace:exclude-start -->
 <p align="center">
   <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=danielebuso&amp;repository=ha-smart-lights&amp;category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" width="255" height="40" alt="Open Smart Lights in the Home Assistant Marketplace"></a>
 </p>
 
-<p align="center"><a href="docs/it.md">Guida in italiano</a> · <a href="CONTRIBUTING.md">Development</a></p>
+<p align="center"><a href="docs/it.md">Italiano</a> · <a href="CONTRIBUTING.md">Development</a></p>
 
 <p align="center">
   <a href="https://github.com/danielebuso/ha-smart-lights/actions/workflows/checks.yml"><img src="https://github.com/danielebuso/ha-smart-lights/actions/workflows/checks.yml/badge.svg?branch=main&amp;event=push" alt="Build and validation"></a>
   <a href="https://github.com/danielebuso/ha-smart-lights/releases"><img src="https://img.shields.io/github/v/release/danielebuso/ha-smart-lights?include_prereleases&amp;label=release" alt="Latest release, including pre-releases"></a>
   <a href="CONTRIBUTING.md#checks-on-github"><img src="https://github.com/danielebuso/ha-smart-lights/releases/latest/download/coverage.svg" alt="Python test coverage of the latest stable release"></a>
-  <a href="#hacs-custom-repository"><img src="https://img.shields.io/badge/HACS-custom-41BDF5" alt="Add as a custom repository in HACS"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-087eb4" alt="MIT license"></a>
 </p>
 <!-- ha-marketplace:exclude-end -->
 
-If the wall button in your kitchen switches off the KNX relay, your Hue bulbs lose power and you can’t turn them back on from the app.
+If the wall button in your kitchen switches off the KNX relay, both Hue bulbs lose power and you can’t turn them back on from the app.
 
-With Smart Lights, you can use the same button to switch and dim the bulbs. The relay stays on and you can still control it separately.
+With Smart Lights, you can use the same button to control the bulbs. Press it to turn them on or off. Hold it to dim them. The relay stays on and you can still control it separately.
 
 ![Two bulbs, a KNX keypad and a wireless button in the Smart Lights panel](docs/panel-en.png)
 
-You can set a brightness offset for each bulb. In this example, if you move the slider to 65%, one bulb goes to 78% and the other to 58%. At full brightness, both reach 100%.
+In this [example](examples/pendant.yaml), a KNX keypad and a wireless button both control the same two bulbs. You get one light to add to your Home Assistant dashboard without setting up any automations or helpers.
 
-## Examples
+If one bulb casts too much light on the table, you can turn it down relative to the other under **Brightness distribution**. Here the right bulb has an offset of −20 percentage points. At 65% on the slider, the left bulb is at 78% and the right one at 58%. Move the slider all the way up and both reach 100%.
 
-- [A desk lamp](examples/desk.yaml) controlled by a long press on a KNX button. There’s no relay involved.
-- [Two bulbs in one fixture](examples/pendant.yaml) controlled from a KNX keypad and a wireless button. The relay stays on when you turn the light off.
-- [A lamp on a smart plug](examples/event_button.yaml) controlled by a remote that exposes an `event.*` entity in Home Assistant. This one works without KNX.
+## What you need
 
-The examples start disabled. Replace the entity IDs, group addresses and event names with your own before enabling them.
+- One or more bulbs already set up in Home Assistant.
+- A KNX button or a [wireless button](examples/event_button.yaml) that reports presses through an `event.*` entity.
+- If you also want to control power, you can use a KNX relay, a smart plug or another `switch.*` or `light.*` entity.
+
+Your button needs to send a command independently of the relay. If it cuts power to the bulbs directly, Smart Lights can’t keep them powered.
 
 ## Install
 
-Smart Lights requires Home Assistant 2026.12.3 or later. The panel follows your Home Assistant language and falls back to English. English and Italian are included.
+Requires Home Assistant 2026.12.3 or later.
 
-Choose one installation method. Back up Home Assistant before changing an existing installation.
+1. In **Settings → Marketplace → Add from link**, paste `danielebuso/ha-smart-lights` and select **Add**. Connect GitHub if prompted.
+2. Select **Smart Lights → Install**. Restart Home Assistant and refresh the page.
+3. Go to **Settings → Devices & services → Add integration** and search for **Smart Lights**.
 
-### [Home Assistant Marketplace](https://www.home-assistant.io/integrations/marketplace/)
+<details>
+<summary>Manual installation and updates</summary>
 
-Under **Settings → Marketplace → Add from link**, enter `danielebuso/ha-smart-lights`. Connect GitHub if prompted. Select **Integration** if asked and install the desired version.
+Back up Home Assistant before updating. Download `smart-lights-<version>.zip` from [Releases](https://github.com/danielebuso/ha-smart-lights/releases) and extract it into your Home Assistant configuration directory. Check for `custom_components/smart_lights/manifest.json`.
 
-### [HACS custom repository](https://www.hacs.xyz/docs/faq/custom_repositories/)
+To update, replace only `custom_components/smart_lights/`. Your fixtures are stored in `/config/smart_lights/`. Restart Home Assistant and refresh the page.
 
-If you use HACS, choose **Custom repositories**, add `https://github.com/danielebuso/ha-smart-lights` as **Integration** and download Smart Lights.
+</details>
 
-### Manual
+## Set up your first light
 
-Download `smart-lights-<version>.zip` from [Releases](https://github.com/danielebuso/ha-smart-lights/releases). Extract it in your Home Assistant configuration directory. Check for `custom_components/smart_lights/manifest.json`. The other archive, `smart_lights.zip`, is for the Marketplace and HACS.
+1. Sign in as an administrator and open **Smart Lights** in the sidebar. Name the fixture, select the first bulb and click **Configure**.
+2. Use **Add light** to select the other bulbs in the fixture.
+3. Choose **Add control** for each button. If you’ve imported your ETS project into Home Assistant, you can pick the suggested KNX addresses for switching and dimming. You can also click **Listen** and press the wall button.
+4. For a wireless button, choose its event entity and the press you want to use. For dimming, select the events for up, down and release.
+5. If you have a relay or smart plug, you can add it under **Power supply**. Leave **Keep the bulbs powered** on.
+6. Try the buttons in **Preview** and save with the fixture disabled. The preview simulates the controls. **Listen** reads live KNX traffic.
 
-### After installation
+Disable any automations that use the same buttons before you switch over. Then select **Enable this fixture** and click **Save**.
 
-Restart Home Assistant. For a new installation, open **Settings → Devices & services → Add integration → Smart Lights**. One entry manages all fixtures. To upgrade, keep the existing entry and the files under `/config/smart_lights/`. Refresh the browser after the restart.
+## A desk lamp without a relay
 
-## Set up the first fixture
+Press the wall button in your office briefly and it still controls the ceiling light. Hold it down to switch just the IKEA bulb in your desk lamp on or off.
 
-1. Open **Smart Lights** in the sidebar as an administrator. Enter a name, choose a physical bulb and press **Configure**. You can also paste an example with **Paste YAML**.
-2. Add any other bulbs and choose **Add control** for each input. A button needs to send a signal independently of the relay. Smart Lights cannot keep bulbs online if the button cuts power directly.
-3. For a wireless button, choose its event entity and the press you want to use. If the device lists its events, pick one from the menu. Otherwise enter the event name. For dimming, choose separate events for up, down and release.
-4. Add a power source only if needed. Leave **Keep the bulbs powered** enabled to turn the bulbs off in software. **Confirm** updates the draft. **Preview** simulates the result locally. **Listen** reads live KNX traffic.
-5. Click **Save** while the fixture is still disabled. Check device IDs and addresses. Disable old automations for those inputs and check for other senders on feedback addresses. Select **Enable this fixture** and save again.
-6. Put the new virtual `light.*` on your dashboard. Keep the hardware control separate. To go back to your old automations, disable the fixture and save first.
+In ETS, assign a separate group address to the long press and send one write per press. In Smart Lights, select the desk bulb, add the control and leave **Power supply** empty. The lamp stays plugged in.
 
-Smart Lights uses existing Home Assistant entities. It creates no helpers or automations and makes no changes to ETS.
+## YAML configuration
 
-## Configuration and backups
+When you save a fixture in the panel, Smart Lights writes a YAML file to `/config/smart_lights/`. You can edit the same file by hand or keep the directory in a private Git repository.
 
-The panel and a text editor work on the same UTF-8 files, one per fixture in `/config/smart_lights/`. You can back up this directory in a private Git repository. The name is generated automatically. **Advanced options** lets you override it before the first save.
+<details>
+<summary>See the YAML for the desk lamp</summary>
 
 ```yaml
 name: Desk lamp
@@ -84,51 +93,12 @@ controls:
 power: []
 ```
 
-- The filename without `.yaml` is the unique ID. Change `name` to rename a fixture and keep the filename. Use 1–63 lowercase letters, digits or underscores, starting with a letter or digit.
-- Saving applies a validated draft immediately. Home Assistant checks external changes every 10 seconds. Choose **Reload** to refresh the panel and KNX project. Setting `enabled: true` in a file activates it on the next successful reload.
-- If a file changed while you were editing, copy your draft before reloading. The panel refuses a stale revision. Files are validated together. A failed reload keeps the last working setup in memory until restart. Fix the file before restarting.
-- Each file can be up to 32 KiB. Avoid duplicate keys, aliases and includes. A bulb, input binding, relay or feedback address can belong to only one active fixture. Avoid groups containing the virtual light itself.
+To try it, select **Paste YAML** and replace `light.desk_bulb` and `5/0/9` with your own entity ID and group address before enabling the fixture.
 
-If you break two YAML files while editing them by hand, you can fix and save them one at a time in the panel. The running configuration changes once all the files pass validation. In this version, `010` means 10 and `4.0` is accepted as 4. Check any numbers with leading zeros when importing files.
+</details>
 
-Disabling a fixture keeps its entity IDs. Deleting it from the panel removes its light and any dedicated KNX switch from the entity registry. Switching an active fixture from KNX power to a smart plug removes the old power switch. Removing a YAML file outside the panel keeps the IDs in case the file comes back.
+Home Assistant checks for file changes every 10 seconds. If a file contains an error, the last valid configuration stays active until you restart. Fix the file before restarting.
 
-## Controls, dimming and power
+See the [configuration guide](docs/configuration.md) for all YAML fields, KNX feedback settings and troubleshooting.
 
-| Setting | Behavior |
-| --- | --- |
-| `controls` | List KNX commands and/or HA events. `on_off` follows a KNX 0 or 1. `toggle` inverts on every incoming write. `on` and `off` force a state. |
-| `address` and `dim` | Use a three-level KNX group address for switching. The optional DPT 3.007 address starts a continuous ramp and stops on 0 or 8. Smart Lights uses direction and stop, ignoring step sizes. |
-| `entity`, `event` and `hold` | Use an `event.*` entity with an `event_type` attribute. Map separate up, down and release events for dimming. Raw ZHA or MQTT events need an adapter. |
-| `brightness` | `restore` defaults to true. `travel_seconds` ranges from 1 to 12 and defaults to 4. Set `offsets` by bulb ID from −100 to +100 percentage points. |
-| `power` | Use `[]` or one active supply. Choose an existing `switch.*` or `light.*` entity, or a KNX `switch` address with optional `state`. KNX supplies get a dedicated hardware switch. Multiple supplies can be saved only in a disabled draft. |
-| `keep_on` | Set to true to preserve power on software off. False also turns off the supply. When restoring power, the integration waits up to 10 seconds for bulbs to return. |
-
-### KNX feedback
-
-The panel can suggest switching, dimming and power addresses from an ETS project already imported into [Home Assistant KNX](https://www.home-assistant.io/integrations/knx/). Review suggestions and use **Listen** or manual entry for missing or ambiguous matches. Project lookup and incoming telegrams depend on Home Assistant's KNX implementation.
-
-On new controls, KNX feedback starts off. Check the addresses shown before you enable it. Removing a button leaves the fixture’s feedback in place, so a display can still follow changes from the app or another button.
-
-Use a separate address for each type of feedback on the fixture. If another integration already reports on/off, omit `knx.state`. Each feedback address should have one sender. For example, to send intermediate brightness levels to a KNX display, add this block to the fixture.
-
-```yaml
-knx:
-  brightness_state: "4/4/11"
-  brightness_feedback: always
-```
-
-- **`final`** (default) reports the last level on release or at the end of the ramp. Dashboard sliders and direct bulb changes settle for 500 ms before reporting.
-- **`always`** also reports intermediate levels. Choose it in **Advanced options → KNX brightness feedback**.
-
-Both modes suppress repeated identical updates, report off as zero and leave on/off feedback independent. Reads can return the current value while dimming. The optional `brightness_feedback` setting requires `brightness_state`.
-
-## Troubleshooting
-
-If a bulb is unavailable, Smart Lights still tries the others and reports which ones failed. With `keep_on: false`, turning the fixture off also switches off the power supply even if one of the bulbs didn’t respond. In a mixed group, only dimmable bulbs contribute brightness readings.
-
-If a press toggles twice, check for old automations and for a second write on release. Use `on_off` when the keypad already sends the desired state. If the light disappears after a restart, check the panel for YAML errors and verify that the fixture is enabled.
-
-[Report an issue](https://github.com/danielebuso/ha-smart-lights/issues) in English or Italian with a minimal, anonymized example. See [Contributing](CONTRIBUTING.md) to build the panel and run tests.
-
-[MIT license](LICENSE) · [Bundled YAML library license](custom_components/smart_lights/frontend/YAML-LICENSE.txt)
+[Report an issue](https://github.com/danielebuso/ha-smart-lights/issues)
