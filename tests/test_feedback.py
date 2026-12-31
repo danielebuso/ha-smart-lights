@@ -26,6 +26,9 @@ class Light:
     is_on = property(lambda self: self._attr_is_on)
     available = True
 
+    async def async_added_to_hass(self):
+        pass
+
     async def async_will_remove_from_hass(self):
         pass
 
@@ -55,6 +58,7 @@ with patch.dict(
         "homeassistant.helpers.restore_state": types.SimpleNamespace(
             RestoreEntity=object
         ),
+        "homeassistant.helpers.start": types.SimpleNamespace(async_at_started=None),
     },
 ):
     from sl_test.config import parse, validate_group

@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace as Record
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from test_feedback import Fixture, ServiceError, parse, validate_group
 from test_logic import Files
@@ -56,6 +56,74 @@ class Runtime(unittest.IsolatedAsyncioTestCase):
             while f._tasks:
                 await asyncio.gather(*list(f._tasks))
                 await asyncio.sleep(0)
+
+    async def add_fixture(self, f):
+        f.async_get_last_state = AsyncMock(return_value=None)
+        f.async_on_remove = Mock()
+        start = Mock()
+        with patch.dict(
+            Fixture.async_added_to_hass.__globals__,
+            async_track_state_change_event=Mock(),
+            async_dispatcher_connect=Mock(),
+            async_at_started=start,
+        ):
+            await f.async_added_to_hass()
+        return start
+
+    async def test_relay_read_waits_for_start_and_uses_the_status_address(self):
+        f = self.make_light(SOLO + RELAY, {"light.a": state("on", brightness=128)})
+        start = await self.add_fixture(f)
+        self.assertEqual(self.calls, [])
+        start.assert_called_once()
+        f.async_on_remove.assert_any_call(start.return_value)
+        await start.call_args.args[1](f.hass)
+        self.assertEqual(self.calls, [("knx", "read", {"address": "4/6/11"})])
+        self.assertIsNone(f.relay_state)
+
+        f.notify_relay = Mock()
+        f._telegram(
+            None,
+            {
+                "direction": "Incoming",
+                "telegramtype": "GroupValueResponse",
+                "destination": "4/6/11",
+                "payload": 0,
+            },
+        )
+        self.assertIs(f.relay_state, False)
+        self.assertFalse(f.is_on)
+        f.notify_relay.assert_called_once_with()
+        self.assertEqual(len(self.calls), 1)
+
+    async def test_skip_relay_read_when_unneeded(self):
+        for supply in ("", PLUG, RELAY.replace("state: 4/6/11, ", "")):
+            with self.subTest(supply=supply):
+                f = self.make_light(SOLO + supply, {})
+                start = await self.add_fixture(f)
+                start.assert_not_called()
+                self.assertEqual(self.calls, [])
+        f = self.make_light(SOLO + RELAY, {})
+        f._relay_changed(False)
+        await f._read_relay_state(f.hass)
+        self.assertEqual(self.calls, [])
+
+    async def test_relay_read_unavailable_or_removed(self):
+        f = self.make_light(SOLO + RELAY, {})
+        f.hass.services.has_service = lambda *args: False
+        await f._read_relay_state(f.hass)
+        self.assertEqual(self.calls, [])
+        f.hass.services.has_service = lambda *args: True
+        f.hass.services.async_call = AsyncMock(
+            side_effect=ServiceError(
+                translation_domain="knx", translation_key="offline"
+            )
+        )
+        with self.assertLogs("sl_test.light", level="WARNING"):
+            await f._read_relay_state(f.hass)
+        self.assertIsNone(f.relay_state)
+        await f.async_will_remove_from_hass()
+        await f._read_relay_state(f.hass)
+        f.hass.services.async_call.assert_awaited_once()
 
     async def test_02_reconnect_is_not_a_new_press(self):
         config = """lights: [light.a]

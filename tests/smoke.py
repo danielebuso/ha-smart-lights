@@ -176,12 +176,16 @@ async def check(client, path):
             CFG.replace("entity: switch.lab_power", "switch: 6/0/8, state: 6/1/8"),
             fresh["files"]["fixture"]["revision"],
         )
+        relay = "switch.power_supply_lab_fixture"
+        await wait("sensor.knx_relay_reads", "1")
+        await wait(relay, "on")
+        async with client.get(URL + "/api/states/sensor.knx_6_0_8") as res:
+            assert res.status == 404, "Reading the relay must not switch it"
         await wait("light.lab_fixture", "on")
         await telegram(0, "6/1/8")
         await wait("light.lab_fixture", "off")
         await telegram(1)
         await wait("sensor.knx_6_0_8", "1")
-        relay = "switch.power_supply_lab_fixture"
         await wait(relay, "on")
         await service("switch/turn_off", entity_id=relay)
         await wait("sensor.knx_6_0_8", "0")
@@ -198,10 +202,12 @@ async def check(client, path):
         await save(
             CFG.replace("entity: switch.lab_power", "switch: 6/0/8, state: 6/1/8"), rev
         )
+        await wait("sensor.knx_relay_reads", "2")
         await wait("light.lab_fixture", "on")
-        await telegram(1, "6/1/8")
         await wait(relay, "on")
         await req(config + "/entry/" + items[0]["entry_id"] + "/reload", {})
+        await wait("sensor.knx_relay_reads", "3")
+        await wait(relay, "on")
         await wait("light.lab_fixture", "on")
         file.write_text(CFG.replace("enabled: true", "enabled: false"))
         await asyncio.sleep(10.6)

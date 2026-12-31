@@ -11,6 +11,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.restore_state import RestoreEntity
+from homeassistant.helpers.start import async_at_started
 
 from .config import KNX_ADDRESSES
 from .logic import estimate, from_event, from_knx, levels
@@ -77,6 +78,22 @@ class Fixture(LightEntity, RestoreEntity):
         )
         self._sync()
         self._last = self._status()
+        if "state" in self._supply:
+            self.async_on_remove(async_at_started(self.hass, self._read_relay_state))
+
+    async def _read_relay_state(self, hass):
+        """Request the initial state. The existing telegram listener handles the reply."""
+        if not self._active or self._relay is not None:
+            return
+        if not hass.services.has_service("knx", "read"):
+            return
+        address = self._supply["state"]
+        try:
+            await hass.services.async_call(
+                "knx", "read", {"address": address}, blocking=True
+            )
+        except HomeAssistantError as err:
+            _LOGGER.warning("Could not read KNX relay state at %s: %s", address, err)
 
     async def async_will_remove_from_hass(self):
         self._active = False
